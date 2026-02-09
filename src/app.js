@@ -1,0 +1,41 @@
+const express = require("express");
+const listingsRouter = require("./routes/listings");
+
+const app = express();
+
+// ---------------------------------------------------------------------------
+// Middleware
+// ---------------------------------------------------------------------------
+app.use(express.json());
+
+// ---------------------------------------------------------------------------
+// Routes
+// ---------------------------------------------------------------------------
+app.get("/", (_req, res) => {
+  res.json({
+    message: "Simple Listing API",
+    version: "1.0.0",
+    endpoints: {
+      listings: "/api/listings",
+    },
+  });
+});
+
+app.use("/api/listings", listingsRouter);
+
+// ---------------------------------------------------------------------------
+// 404 handler
+// ---------------------------------------------------------------------------
+app.use((_req, res) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+// ---------------------------------------------------------------------------
+// Global error handler
+// ---------------------------------------------------------------------------
+app.use((err, _req, res, _next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: "Internal server error" });
+});
+
+module.exports = app;

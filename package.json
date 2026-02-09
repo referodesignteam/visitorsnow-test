@@ -1,0 +1,17 @@
+{
+  "name": "simple-listing-api",
+  "version": "1.0.0",
+  "description": "A simple REST API for managing listings with in-memory storage",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/api.test.js"
+  },
+  "keywords": ["rest", "api", "listings", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "uuid": "^13.0.0"
+  }
+}
